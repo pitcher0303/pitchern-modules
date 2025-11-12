@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: user-api-server
+  config:
+    import: configserver:http://localhost:1100
+    name: user-api-server
+
+springdoc:
+  swagger-ui:
+    path: /
+  show-actuator: true
+
+management:
+  endpoints:
+    access:
+      default: unrestricted
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    loggers:
+      access: read_only
+    shutdown:
+      access: unrestricted
+    restart:
+      access: unrestricted
+    refresh:
+      access: unrestricted
